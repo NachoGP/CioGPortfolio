@@ -44,7 +44,7 @@
             id="theme-toggle"
             class="theme-toggle"
             aria-label="Alternar modo oscuro/claro">
-            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
           </button>
         </div>
       </nav>
@@ -398,13 +398,17 @@
             this.dy = dy;
             this.size = size;
           }
-          draw() {
+          draw(isLightMode) {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 242, 255, 0.4)';
+            if (isLightMode) {
+              ctx.fillStyle = 'rgba(93, 169, 233, 0.4)';
+            } else {
+              ctx.fillStyle = 'rgba(0, 242, 255, 0.4)';
+            }
             ctx.fill();
           }
-          update() {
+          update(isLightMode) {
             if (this.x > canvas.width || this.x < 0) this.dx = -this.dx;
             if (this.y > canvas.height || this.y < 0) this.dy = -this.dy;
 
@@ -417,7 +421,7 @@
             }
             this.x += this.dx;
             this.y += this.dy;
-            this.draw();
+            this.draw(isLightMode);
           }
         }
 
@@ -438,10 +442,10 @@
           }
         };
 
-        const animate = () => {
+        const animate = (isLightMode) => {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           particlesArray.forEach((p) => {
-            p.update();
+            p.update(isLightMode);
           });
 
           for (let i = 0; i < particlesArray.length; i++) {
@@ -451,7 +455,11 @@
                 particlesArray[i].y - particlesArray[j].y,
               );
               if (d < 100) {
-                ctx.strokeStyle = `rgba(0, 242, 255, ${0.2 * (1 - d / 100)})`;
+                if (isLightMode) {
+                  ctx.strokeStyle = `rgba(93, 169, 233, ${0.2 * (1 - d / 100)})`;
+                } else {
+                  ctx.strokeStyle = `rgba(0, 242, 255, ${0.2 * (1 - d / 100)})`;
+                }
                 ctx.lineWidth = 0.5;
                 ctx.beginPath();
                 ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
@@ -460,17 +468,17 @@
               }
             }
           }
-          requestAnimationFrame(animate);
+          requestAnimationFrame(() => animate(isLightMode));
         };
 
         window.addEventListener('resize', resize);
         resize();
-        animate();
+        const isLight = document.body.classList.contains('light-mode');
+        animate(isLight);
       };
 
       window.addEventListener('load', () => {
         const loader = document.getElementById('loader');
-        initParticles();
         setTimeout(() => {
           loader.classList.add('fade-out');
           setTimeout(() => (loader.style.display = 'none'), 600);
@@ -498,14 +506,15 @@
         // Apply saved theme on load
         if (currentTheme) {
           body.classList.add(currentTheme);
+          const icon = themeToggle.querySelector('i');
           if (currentTheme === 'light-mode') {
-            themeToggle
-              .querySelector('i')
-              .classList.replace('fa-moon', 'fa-sun');
+            icon.classList.replace('fa-moon', 'fa-sun');
+          } else {
+            icon.classList.replace('fa-sun', 'fa-moon');
           }
         } else {
-          // Default to dark mode if no theme is saved
-          body.classList.add('dark-mode');
+          // Default to light mode if no theme is saved
+          body.classList.add('light-mode');
         }
 
         themeToggle.addEventListener('click', () => {
