@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Guía de proyecto — Cio G. Portfolio</title>
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --surface: #ffffff;
+        --border: #e3e3e0;
+        --ink: #1c1c1a;
+        --dim: #5c5c57;
+        --accent: #2f5fd6;
+        --code-bg: #f1f1ee;
+        --ok: #2f7a4f;
+        --warn: #b5762a;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161614;
+          --surface: #1d1d1a;
+          --border: #34342f;
+          --ink: #ececea;
+          --dim: #a3a39b;
+          --accent: #7fa1f2;
+          --code-bg: #232320;
+          --ok: #6fbf8f;
+          --warn: #e0a35c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 56px 24px 100px;
+      }
+      header.doc-head {
+        margin-bottom: 40px;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 10px;
+        letter-spacing: -0.01em;
+      }
+      .doc-head p {
+        color: var(--dim);
+        margin: 0;
+        font-size: 15px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 48px 0 6px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+      h2 .num {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        margin-right: 8px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 26px 0 8px;
+      }
+      p {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+      }
+      ul,
+      ol {
+        margin: 0 0 16px;
+        padding-left: 22px;
+        font-size: 14.5px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      code {
+        font-family: 'SFMono-Regular', 'Roboto Mono', Consolas, monospace;
+        background: var(--code-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 18px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+        margin: 0 0 18px;
+      }
+      caption {
+        caption-side: top;
+        text-align: left;
+        font-size: 12px;
+        color: var(--dim);
+        margin-bottom: 6px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        color: var(--dim);
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .callout {
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        border-radius: 6px;
+        padding: 14px 16px;
+        font-size: 14px;
+        margin: 0 0 18px;
+      }
+      .callout.warn {
+        border-left-color: var(--warn);
+      }
+      .callout strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--dim);
+      }
+      .checklist {
+        list-style: none;
+        padding-left: 0;
+      }
+      .checklist li {
+        padding-left: 26px;
+        position: relative;
+      }
+      .checklist li::before {
+        content: '☐';
+        position: absolute;
+        left: 0;
+        color: var(--dim);
+      }
+      footer.doc-foot {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--dim);
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="doc-head">
+        <p class="kicker">Cio G. Portfolio · Documento interno</p>
+        <h1>Guía de proyecto y despliegue</h1>
+        <p>
+          Estado actual del repositorio, cómo se publica hoy en GitHub Pages
+          y el camino para migrarlo a Angular manteniendo el mismo hosting.
+          Última revisión: 24 de julio de 2026.
+        </p>
+      </header>
+
+      <h2><span class="num">01</span>Resumen del proyecto</h2>
+      <table>
+        <tr>
+          <th>Repositorio</th>
+          <td><code>github.com/NachoGP/CioGPortfolio</code></td>
+        </tr>
+        <tr>
+          <th>Rama de trabajo</th>
+          <td><code>main</code> (única rama)</td>
+        </tr>
+        <tr>
+          <th>Stack actual</th>
+          <td>HTML + CSS + JS vanilla, sin build ni dependencias</td>
+        </tr>
+        <tr>
+          <th>Archivos clave</th>
+          <td><code>index.html</code>, <code>style.css</code>, <code>img/</code></td>
+        </tr>
+        <tr>
+          <th>Hosting</th>
+          <td>GitHub Pages (project page, no dominio propio)</td>
+        </tr>
+        <tr>
+          <th>URL esperada</th>
+          <td><code>https://nachogp.github.io/CioGPortfolio/</code></td>
+        </tr>
+      </table>
+
+      <h2><span class="num">02</span>Cómo se publica hoy</h2>
+      <p>
+        No hay workflow de CI ni carpeta <code>.github/workflows</code>: el
+        sitio se sirve directamente desde el contenido de la rama
+        <code>main</code>.
+      </p>
+      <ol>
+        <li>En GitHub: <code>Settings → Pages</code>.</li>
+        <li>
+          <strong>Source:</strong> <code>Deploy from a branch</code>.
+        </li>
+        <li>
+          <strong>Branch:</strong> <code>main</code> · carpeta
+          <code>/ (root)</code>.
+        </li>
+        <li>
+          Guardar. GitHub tarda entre 30 segundos y unos minutos en
+          publicar cada push a <code>main</code>.
+        </li>
+      </ol>
+      <div class="callout warn">
+        <strong>A revisar antes de publicar cambios</strong>
+        Las rutas del favicon en <code>index.html</code> usan
+        <code>/img/favicon.ico</code> y <code>/img/favicon.png</code> (con
+        barra inicial). En una project page servida bajo
+        <code>/CioGPortfolio/</code>, una ruta absoluta apunta a
+        <code>nachogp.github.io/img/...</code>, que no existe. Hoy puede
+        estar "funcionando" solo si el navegador cachea un favicon previo o
+        no lo bloquea; conviene pasarlas a relativas
+        (<code>img/favicon.ico</code>) al tocar el archivo.
+      </div>
+
+      <h2><span class="num">03</span>Rediseño: propuestas visuales</h2>
+      <p>
+        Se generaron tres direcciones de diseño alternativas al
+        glassmorphism cian/morado actual —
+        <strong>A. Blueprint</strong> (ficha técnica de ingeniería),
+        <strong>B. Terminal cálido</strong> (consola de desarrollador sin
+        neón) y <strong>C. Atelier minimal</strong> (editorial, centrada en
+        la persona) — compartidas como artifact interactivo en la
+        conversación. Antes de construir la versión definitiva (en HTML
+        estático o en Angular), conviene fijar aquí cuál se elige:
+      </p>
+      <div class="callout">
+        <strong>Decisión pendiente</strong>
+        Propuesta elegida: <code>___________</code> · Fecha: <code>___________</code>
+      </div>
+
+      <h2><span class="num">04</span>Migración a Angular (opcional)</h2>
+      <p>
+        El sitio puede seguir siendo HTML estático indefinidamente — no lo
+        necesita técnicamente. Migrarlo a Angular tiene sentido si quieres
+        practicar Angular moderno (standalone components, signals) en un
+        proyecto real y de bajo riesgo. El hosting sigue siendo GitHub
+        Pages; solo cambia qué se publica: en vez de <code>index.html</code>
+        a mano, el resultado de <code>ng build</code>.
+      </p>
+
+      <h3>4.1 Requisitos previos</h3>
+      <ul>
+        <li>Node.js LTS y npm instalados.</li>
+        <li><code>@angular/cli</code> reciente (Angular 18+ recomendado).</li>
+      </ul>
+
+      <h3>4.2 Crear el proyecto</h3>
+      <pre><code>npm install -g @angular/cli
+ng new cio-g-portfolio --routing=false --style=css --ssr=false
+cd cio-g-portfolio</code></pre>
+      <p>
+        <code>routing=false</code> porque el sitio actual es una única
+        página con anclas (<code>#projects</code>, <code>#skills</code>…);
+        no hace falta Angular Router salvo que se decida partir el
+        contenido en rutas reales más adelante.
+      </p>
+
+      <h3>4.3 Mapeo de contenido actual → estructura Angular</h3>
+      <table>
+        <caption>De index.html monolítico a componentes standalone</caption>
+        <tr>
+          <th>Hoy</th>
+          <th>En Angular</th>
+        </tr>
+        <tr>
+          <td>Sección <code>#hero</code></td>
+          <td><code>HeroComponent</code> (incluye el canvas de partículas)</td>
+        </tr>
+        <tr>
+          <td>Sección <code>#projects</code></td>
+          <td>
+            <code>ProjectsComponent</code> + array de datos
+            (<code>projects.ts</code>) en vez de tarjetas repetidas a mano
+          </td>
+        </tr>
+        <tr>
+          <td>Sección <code>#skills</code></td>
+          <td>
+            <code>SkillsComponent</code> + array de datos, la barra de
+            progreso se pinta con <code>[style.width.%]</code> en lugar de
+            un <code>style</code> inline por skill
+          </td>
+        </tr>
+        <tr>
+          <td>Sección <code>#experience</code>, <code>#companies</code>, <code>#appreciation</code></td>
+          <td>Un componente por sección, mismo patrón de datos + template</td>
+        </tr>
+        <tr>
+          <td>Toggle claro/oscuro (JS + <code>localStorage</code>)</td>
+          <td>
+            <code>ThemeService</code> con un <code>signal</code>, persistido
+            en <code>localStorage</code> bajo la misma clave
+            <code>theme</code> para no perder la preferencia de los
+            visitantes que vuelvan
+          </td>
+        </tr>
+        <tr>
+          <td><code>style.css</code></td>
+          <td>
+            Variables CSS (<code>:root</code>, light/dark) en
+            <code>styles.css</code> global; estilos de cada bloque movidos
+            al <code>.css</code> del componente correspondiente
+          </td>
+        </tr>
+        <tr>
+          <td><code>img/</code></td>
+          <td>
+            Se mueve a <code>public/img/</code> (Angular 17+) o
+            <code>src/assets/img/</code> (versiones anteriores) y se
+            referencia siempre con ruta relativa
+          </td>
+        </tr>
+      </table>
+
+      <h3>4.4 Configurar la ruta base para GitHub Pages</h3>
+      <p>
+        Como se publica en <code>nachogp.github.io/CioGPortfolio/</code> (no
+        en la raíz del dominio), el build necesita conocer ese subpath:
+      </p>
+      <pre><code>ng build --configuration production --base-href /CioGPortfolio/</code></pre>
+      <div class="callout warn">
+        <strong>Error típico si se olvida</strong>
+        Sin <code>--base-href</code> correcto, la página carga pero todos
+        los assets (JS, CSS, imágenes) devuelven 404 porque Angular los
+        referencia desde la raíz del dominio en vez de
+        <code>/CioGPortfolio/</code>.
+      </div>
+
+      <h3>4.5 Publicar el build en GitHub Pages</h3>
+      <p>
+        Opción recomendada — el paquete
+        <code>angular-cli-ghpages</code> automatiza build + push a la rama
+        <code>gh-pages</code>:
+      </p>
+      <pre><code>ng add angular-cli-ghpages
+ng deploy --base-href=/CioGPortfolio/</code></pre>
+      <p>
+        Tras el primer <code>ng deploy</code>, cambiar en GitHub
+        <code>Settings → Pages → Branch</code> a <code>gh-pages</code> (en
+        vez de <code>main</code>), carpeta <code>/ (root)</code>.
+      </p>
+      <p>Alternativa manual, sin el paquete extra:</p>
+      <ol>
+        <li><code>ng build --configuration production --base-href /CioGPortfolio/</code></li>
+        <li>
+          Copiar el contenido de <code>dist/cio-g-portfolio/browser/</code>
+          a la raíz de la rama <code>gh-pages</code> (rama huérfana, sin
+          histórico del código fuente).
+        </li>
+        <li>
+          Añadir un archivo <code>.nojekyll</code> vacío en esa rama —
+          GitHub Pages usa Jekyll por defecto y puede ignorar carpetas que
+          empiezan por <code>_</code>, algo que el build de Angular genera.
+        </li>
+      </ol>
+
+      <h3>4.6 Diferencias de comportamiento a vigilar</h3>
+      <ul>
+        <li>
+          El <code>&lt;title&gt;</code> y las meta tags SEO pasan de
+          <code>index.html</code> estático a configurarse por código (p.ej.
+          con <code>Meta</code>/<code>Title</code> de
+          <code>@angular/platform-browser</code>); revisar que no se
+          pierdan la descripción y el <code>lang="es"</code>.
+        </li>
+        <li>
+          Si en el futuro se añade Angular Router con rutas reales (no solo
+          anclas), GitHub Pages no soporta rutas del lado del servidor: hay
+          que copiar <code>index.html</code> como <code>404.html</code>
+          para que las recargas directas en una ruta no den error 404.
+        </li>
+        <li>
+          El canvas de partículas y el toggle de tema deben migrar a código
+          consciente del ciclo de vida de Angular (<code>afterNextRender</code>
+          o guardas de <code>isPlatformBrowser</code>), no un
+          <code>&lt;script&gt;</code> suelto al final del body.
+        </li>
+      </ul>
+
+      <h2><span class="num">05</span>Checklist antes de publicar</h2>
+      <ul class="checklist">
+        <li>Elegida la propuesta de diseño (ver sección 03).</li>
+        <li>
+          Favicon con rutas relativas, no absolutas (ver aviso en sección
+          02).
+        </li>
+        <li>
+          Las imágenes de proyectos usan capturas reales de
+          <code>img/</code> en vez del placeholder de Unsplash repetido en
+          las siete tarjetas actuales.
+        </li>
+        <li>Probado en local con <code>python3 -m http.server</code> (o <code>ng serve</code> si ya está migrado).</li>
+        <li>Comprobado el toggle claro/oscuro y que persiste en <code>localStorage</code>.</li>
+        <li>Revisado en móvil (nav, project cards, skills).</li>
+        <li>Si es build Angular: <code>--base-href /CioGPortfolio/</code> correcto y <code>.nojekyll</code> presente en <code>gh-pages</code>.</li>
+        <li>Settings → Pages apunta a la rama/carpeta correctas tras el cambio.</li>
+      </ul>
+
+      <footer class="doc-foot">
+        Cio G. Portfolio — documento de referencia interno, no forma parte
+        del sitio publicado.
+      </footer>
+    </div>
+  </body>
+</html>

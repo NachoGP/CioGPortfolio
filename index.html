@@ -9,173 +9,199 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Space+Grotesk:wght@300;400;600&family=JetBrains+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap"
       rel="stylesheet" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
-    <!-- Para navegadores de escritorio -->
-    <link rel="icon" type="image/png" href="/img/favicon.png" />
-    <!-- Para mayor compatibilidad, especialmente móviles -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
     <title>Cio G. | Angular Developer Specialist</title>
   </head>
 
   <body>
-    <!-- AI Loader -->
-    <div id="loader" class="loader-wrapper">
-      <div class="loader-content">
-        <div class="ai-core"></div>
-        <div class="loader-bar">
-          <div class="loader-progress"></div>
-        </div>
-        <div class="loader-text">INITIALIZING CIO-G. CORE...</div>
-      </div>
-    </div>
-
-    <div class="background-blobs"></div>
     <main class="wrapper">
       <!-- Hero Section -->
-      <nav class="sticky-nav glass">
+      <nav class="sticky-nav">
         <a href="#projects">Proyectos</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experiencia</a>
         <a href="#companies">Trayectoria</a>
         <a href="#appreciation">Valores</a>
-        <div class="light-dark-mode">
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            aria-label="Alternar modo oscuro/claro">
-            <i class="fa-solid fa-sun"></i>
-          </button>
-        </div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Alternar modo oscuro/claro">
+          <i class="fa-solid fa-sun"></i>
+        </button>
       </nav>
 
-      <header class="hero glass">
-        <canvas id="hero-particles"></canvas>
-        <h1>Cio G. PortFolio</h1>
-        <h2 class="gradient-text">Developer Specialist</h2>
-        <p>Impulsando el futuro con desarrollo web e innovación</p>
-        <p>
-          Experto en Angular e integración de arquitectura con modelos LLM de
-          vanguardia como Copilot, Gemini y Claude.
+      <header class="hero">
+        <div class="status-line">
+          <i></i>
+          Angular · Agentes IA · +8 años en banca y retail
+        </div>
+        <h1>
+          Developer Specialist en Angular y <b>agentes de IA</b>.
+        </h1>
+        <p class="desc">
+          Experto en desarrollo de software e integración de arquitectura con modelos LLM de
+          vanguardia —Copilot, Gemini y Claude— y MCP para automatizar
+          procesos empresariales críticos.
         </p>
+        <div class="stat-strip">
+          <div class="stat"><b>8+</b><span>Años en producción</span></div>
+          <div class="stat"><b>7</b><span>Proyectos destacados</span></div>
+          <div class="stat"><b>4</b><span>Clientes clave</span></div>
+          <div class="stat"><b>3</b><span>LLMs integrados</span></div>
+        </div>
       </header>
 
       <!-- Projects Section -->
       <section id="projects" class="projects-section">
-        <h3>Proyectos</h3>
+        <h3>Proyectos independientes</h3>
         <div class="projects-grid">
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="AI Learning Styles"
-              class="project-image" />
-            <h4>Estilos de aprendizaje (Kolb)</h4>
-            <p>Análisis de estilos de aprendizaje para RRHH.</p>
-            <a
-              href="https://nachogp.github.io/testkolb"
-              target="_blank"
-              class="btn"
-              >Explorar</a
-            >
-          </div>
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="ONG's Health Platform"
-              class="project-image" />
-            <h4>ONG's</h4>
-            <p>
-              Colaboración con AMI-3 implementando web y optimización de
-              recursos en el sector social.
-            </p>
-            <a href="http://ami3.org/" target="_blank" class="btn">Ver web</a>
-          </div>
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="Smart Inventory AI"
-              class="project-image" />
-            <h4>Tienda Online</h4>
-            <p>
-              Optimización de Logiscenter para la gestión inteligente de stock.
-            </p>
-            <a href="https://www.logiscenter.com/" target="_blank" class="btn"
-              >Ver Demo</a
-            >
-          </div>
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="Xonix Evolution"
-              class="project-image" />
-            <h4>Xonix Evolution - Gaming</h4>
-            <p>
-              Reingeniería del clásico arcade mediante lógica de estados
-              compleja, optimizando algoritmos.
-            </p>
-            <a
-              href="https://nachogp.github.io/Xonix-Evolution/"
-              target="_blank"
-              class="btn"
-              >Explorar Juego</a
-            >
-          </div>
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="Red4Sec Platform"
-              class="project-image" />
-            <h4>Red4Sec Cybersecurity</h4>
-            <p>
-              Colaboración técnica en la plataforma líder de ciberseguridad,
-              enfocada en la seguridad del frontend y la visualización avanzada
-              de datos de auditoría.
-            </p>
-            <a href="https://red4sec.com/es" target="_blank" class="btn"
-              >Visitar Sitio</a
-            >
-          </div>
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="Nacho Urbon Web"
-              class="project-image" />
-            <h4>Nacho Urbon Official</h4>
-            <p>
-              Optimización del despliegue técnico para la plataforma web de
-              Nacho Urbón.
-            </p>
-            <a href="https://nachourbon.com" target="_blank" class="btn"
-              >Ver Proyecto</a
-            >
-          </div>
-          <div class="project-card glass">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-              alt="AI Content Architect"
-              class="project-image" />
-            <h4>Become a writer -Platform</h4>
-            <p>
-              Entorno de análisis de contenido técnico y creativo que utiliza
-              modelos de IA para la estructuración automática de narrativa y
-              flujos de escritura.
-            </p>
-            <a
-              href="https://nachogp.github.io/BecomeawriterDEMO/"
-              target="_blank"
-              class="btn"
-              >Ver Proyecto</a
-            >
-          </div>
+          <a
+            class="project-card"
+            href="https://nachogp.github.io/testkolb"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img
+                src="img/kolb.jpg"
+                alt="Estilos de aprendizaje (Kolb)"
+                loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">RRHH · IA</span>
+              <h4>Estilos de aprendizaje (Kolb)</h4>
+              <p>Análisis de estilos de aprendizaje para RRHH.</p>
+            </div>
+          </a>
+          <a
+            class="project-card"
+            href="http://ami3.org/"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img src="img/ami-2.jpg" alt="ONG's AMI-3" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">Sector social</span>
+              <h4>ONG's</h4>
+              <p>
+                Colaboración con AMI-3 implementando web y optimización de
+                recursos en el sector social.
+              </p>
+            </div>
+          </a>
+          <a
+            class="project-card"
+            href="https://www.logiscenter.com/"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img
+                src="img/logiscenter.jpg"
+                alt="Logiscenter — Tienda Online"
+                loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">E-commerce</span>
+              <h4>Tienda Online</h4>
+              <p>
+                Optimización de Logiscenter para la gestión inteligente de
+                stock.
+              </p>
+            </div>
+          </a>
+          <a
+            class="project-card"
+            href="https://nachogp.github.io/Xonix-Evolution/"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img
+                src="img/xonix.png"
+                alt="Xonix Evolution"
+                loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">Gaming</span>
+              <h4>Xonix Evolution</h4>
+              <p>
+                Reingeniería del clásico arcade mediante lógica de estados
+                compleja, optimizando algoritmos.
+              </p>
+            </div>
+          </a>
+          <a
+            class="project-card"
+            href="https://red4sec.com/es"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img
+                src="img/red4sec.png"
+                alt="Red4Sec Cybersecurity"
+                loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">Ciberseguridad</span>
+              <h4>Red4Sec Cybersecurity</h4>
+              <p>
+                Colaboración técnica en la plataforma líder de
+                ciberseguridad, enfocada en la seguridad del frontend y la
+                visualización avanzada de datos de auditoría.
+              </p>
+            </div>
+          </a>
+          <a
+            class="project-card"
+            href="https://nachourbon.com"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img
+                src="img/nachourbon.jpg"
+                alt="Nacho Urbon Official"
+                loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">Despliegue web</span>
+              <h4>Nacho Urbon Official</h4>
+              <p>
+                Optimización del despliegue técnico para la plataforma web de
+                Nacho Urbón.
+              </p>
+            </div>
+          </a>
+          <a
+            class="project-card"
+            href="https://nachogp.github.io/BecomeawriterDEMO/"
+            target="_blank"
+            rel="noopener">
+            <div class="thumb">
+              <img
+                src="img/become.png"
+                alt="Become a writer — Platform"
+                loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="tag">IA · Contenido</span>
+              <h4>Become a writer - Platform</h4>
+              <p>
+                Entorno de análisis de contenido técnico y creativo que
+                utiliza modelos de IA para la estructuración automática de
+                narrativa y flujos de escritura.
+              </p>
+            </div>
+          </a>
         </div>
       </section>
 
       <!-- Skills Section -->
-      <section id="skills" class="skills-section glass">
+      <section id="skills" class="skills-section surface">
         <h3>Habilidades</h3>
         <div class="skills-grid">
           <div class="skill-item">
@@ -229,91 +255,90 @@
         </div>
       </section>
 
-      <!-- Tech Stack Section -->
-      <section class="tech-stack glass">
-        <h3>Tech Stack</h3>
-        <div class="tech-icons">
-          <div class="tech-item" title="Angular Framework">
-            <i class="fa-brands fa-angular"></i>
-            <span>Angular</span>
+      <!-- Models Section (modelos de IA integrados en producción) -->
+      <section class="models-section surface">
+        <p class="eyebrow">Modelos de IA integrados en producción</p>
+        <div class="models-row">
+          <div class="model-chip">
+            <b>Copilot</b> — pair programming y flujos internos
           </div>
-          <div class="tech-item" title="Model Context Protocol">
-            <i class="fa-solid fa-circle-nodes"></i>
-            <span>MCP</span>
+          <div class="model-chip">
+            <b>Gemini</b> — automatización de contenido
           </div>
-          <div class="tech-item" title="Autonomous AI Agents">
-            <i class="fa-solid fa-robot"></i>
-            <span>AI Agents</span>
-          </div>
-          <div class="tech-item" title="Deep Learning Models">
-            <i class="fa-solid fa-brain"></i>
-            <span>LLMs</span>
-          </div>
+          <div class="model-chip"><b>Claude</b> — agentes MCP</div>
+        </div>
+        <div class="stack-row">
+          <span class="stack-chip">Angular</span>
+          <span class="stack-chip">Model Context Protocol</span>
+          <span class="stack-chip">Agentes autónomos</span>
         </div>
       </section>
 
       <!-- Experience & Education -->
-      <section id="experience" class="experience-education">
-        <div class="glass-card glass">
-          <h3>Experiencia</h3>
-          <div class="timeline-item">
-            <h4>Senior Software Developer</h4>
-            <p>
-              Arquitectura y despliegue de agentes de IA autónomos, Frontales y
-              proyectos de innovación tecnológica, con integración de modelos de
-              lenguaje, MCP para la automatización de procesos empresariales
-              críticos.
-            </p>
+      <section id="experience" class="experience-section surface">
+        <h3>Experiencia</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="when">Actual</span>
+            <div>
+              <h4>Senior Software Developer</h4>
+              <p>
+                Arquitectura y despliegue de agentes de IA autónomos,
+                Frontales y proyectos de innovación tecnológica, con
+                integración de modelos de lenguaje, MCP para la
+                automatización de procesos empresariales críticos.
+              </p>
+            </div>
           </div>
-        </div>
-        <div class="glass-card glass">
-          <h3>Trayectoria Corporativa</h3>
-          <div class="timeline-item">
-            <h4>+8 años en Desarrollo Web & Corporativo</h4>
-            <p>
-              Especialista en la transformación digital de grandes entornos
-              empresariales, con foco actual en el desarrollo estratégico para
-              entidades bancarias.
-            </p>
+          <div class="tl-item">
+            <span class="when">+8 años</span>
+            <div>
+              <h4>Desarrollo Web & Corporativo</h4>
+              <p>
+                Especialista en la transformación digital de grandes
+                entornos empresariales, con foco actual en el desarrollo
+                estratégico para entidades bancarias.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- Companies & Clients Section -->
-      <section id="companies" class="companies-section glass">
+      <section id="companies" class="companies-section surface">
         <h3>Empresas y Clientes</h3>
         <div class="companies-grid">
           <div class="company-links">
-            <a href="https://mnemo.com/" target="_blank" class="company-tag"
+            <a href="https://mnemo.com/" target="_blank" class="client-chip"
               >MNEMO</a
             >
             <a
               href="https://www.soprasteria.es/"
               target="_blank"
-              class="company-tag"
+              class="client-chip"
               >Sopra Steria</a
             >
             <a
               href="https://www.logiscenter.com/"
               target="_blank"
-              class="company-tag"
+              class="client-chip"
               >Logiscenter</a
             >
           </div>
           <div class="clients-list">
             <p>Proyectos para entidades privadas:</p>
             <div class="client-badges">
-              <span class="client-badge">BBVA</span>
-              <span class="client-badge">AENA</span>
-              <span class="client-badge">La Caixa</span>
-              <span class="client-badge">Bankinter</span>
+              <span class="client-chip">BBVA</span>
+              <span class="client-chip">AENA</span>
+              <span class="client-chip">La Caixa</span>
+              <span class="client-chip">Bankinter</span>
             </div>
           </div>
           <div class="formation-list">
             <p>Formación:</p>
             <div class="client-badges">
-              <span class="client-badge">Ingeniero Técnico</span>
-              <span class="client-badge"
+              <span class="client-chip">Ingeniero Técnico</span>
+              <span class="client-chip"
                 >Master en desarrollo web w3C y Angular</span
               >
             </div>
@@ -322,7 +347,7 @@
       </section>
 
       <!-- Appreciation Section -->
-      <section id="appreciation" class="appreciation-section glass">
+      <section id="appreciation" class="appreciation-section surface">
         <h3>Things I appreciate...</h3>
         <div class="appreciation-grid">
           <div class="appreciation-item">
@@ -358,132 +383,31 @@
         </div>
       </section>
 
-      <footer class="glass">
-        <p>&copy; 2026 Cio G. | Todos los derechos reservados.</p>
+      <footer>
+        <span>&copy; 2026 Cio G. — Todos los derechos reservados.</span>
+        <div class="footer-links">
+          <a href="https://github.com/NachoGP" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+          <a
+            href="https://es.linkedin.com/in/ignaciogiralte"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </div>
       </footer>
     </main>
 
     <button
       id="back-to-top"
-      class="back-to-top glass"
+      class="back-to-top"
       aria-label="Volver arriba">
       <i class="fa-solid fa-arrow-up"></i>
     </button>
 
     <script>
-      // Particle System for Hero Background
-      const initParticles = () => {
-        const canvas = document.getElementById('hero-particles');
-        const ctx = canvas.getContext('2d');
-        let particlesArray = [];
-        let mouse = { x: null, y: null, radius: 100 };
-
-        window.addEventListener('mousemove', (e) => {
-          const rect = canvas.getBoundingClientRect();
-          mouse.x = e.clientX - rect.left;
-          mouse.y = e.clientY - rect.top;
-        });
-
-        const resize = () => {
-          canvas.width = canvas.offsetWidth;
-          canvas.height = canvas.offsetHeight;
-          init();
-        };
-
-        class Particle {
-          constructor(x, y, dx, dy, size) {
-            this.x = x;
-            this.y = y;
-            this.dx = dx;
-            this.dy = dy;
-            this.size = size;
-          }
-          draw(isLightMode) {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            if (isLightMode) {
-              ctx.fillStyle = 'rgba(93, 169, 233, 0.4)';
-            } else {
-              ctx.fillStyle = 'rgba(0, 242, 255, 0.4)';
-            }
-            ctx.fill();
-          }
-          update(isLightMode) {
-            if (this.x > canvas.width || this.x < 0) this.dx = -this.dx;
-            if (this.y > canvas.height || this.y < 0) this.dy = -this.dy;
-
-            let dist = Math.hypot(mouse.x - this.x, mouse.y - this.y);
-            if (dist < mouse.radius) {
-              if (mouse.x < this.x && this.x < canvas.width - 10) this.x += 2;
-              if (mouse.x > this.x && this.x > 10) this.x -= 2;
-              if (mouse.y < this.y && this.y < canvas.height - 10) this.y += 2;
-              if (mouse.y > this.y && this.y > 10) this.y -= 2;
-            }
-            this.x += this.dx;
-            this.y += this.dy;
-            this.draw(isLightMode);
-          }
-        }
-
-        const init = () => {
-          particlesArray = [];
-          let n = (canvas.width * canvas.height) / 8000;
-          for (let i = 0; i < n; i++) {
-            let size = Math.random() * 2 + 1;
-            particlesArray.push(
-              new Particle(
-                Math.random() * canvas.width,
-                Math.random() * canvas.height,
-                (Math.random() - 0.5) * 1.5,
-                (Math.random() - 0.5) * 1.5,
-                size,
-              ),
-            );
-          }
-        };
-
-        const animate = (isLightMode) => {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          particlesArray.forEach((p) => {
-            p.update(isLightMode);
-          });
-
-          for (let i = 0; i < particlesArray.length; i++) {
-            for (let j = i; j < particlesArray.length; j++) {
-              let d = Math.hypot(
-                particlesArray[i].x - particlesArray[j].x,
-                particlesArray[i].y - particlesArray[j].y,
-              );
-              if (d < 100) {
-                if (isLightMode) {
-                  ctx.strokeStyle = `rgba(93, 169, 233, ${0.2 * (1 - d / 100)})`;
-                } else {
-                  ctx.strokeStyle = `rgba(0, 242, 255, ${0.2 * (1 - d / 100)})`;
-                }
-                ctx.lineWidth = 0.5;
-                ctx.beginPath();
-                ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
-                ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
-                ctx.stroke();
-              }
-            }
-          }
-          requestAnimationFrame(() => animate(isLightMode));
-        };
-
-        window.addEventListener('resize', resize);
-        resize();
-        const isLight = document.body.classList.contains('light-mode');
-        animate(isLight);
-      };
-
       window.addEventListener('load', () => {
-        const loader = document.getElementById('loader');
-        setTimeout(() => {
-          loader.classList.add('fade-out');
-          setTimeout(() => (loader.style.display = 'none'), 600);
-        }, 2500); // Tiempo suficiente para apreciar la animación
-
         // Back to Top functionality
         const backToTop = document.getElementById('back-to-top');
         window.addEventListener('scroll', () => {
@@ -524,21 +448,14 @@
               .querySelector('i')
               .classList.replace('fa-moon', 'fa-sun');
             localStorage.setItem('theme', 'light-mode');
-            // Update particle color for light mode
-            initParticles(true); // Reinitialize particles with light mode colors
           } else {
             body.classList.replace('light-mode', 'dark-mode');
             themeToggle
               .querySelector('i')
               .classList.replace('fa-sun', 'fa-moon');
             localStorage.setItem('theme', 'dark-mode');
-            // Update particle color for dark mode
-            initParticles(false); // Reinitialize particles with dark mode colors
           }
         });
-
-        // Reinitialize particles with current theme on load
-        initParticles(body.classList.contains('light-mode'));
       });
     </script>
   </body>
